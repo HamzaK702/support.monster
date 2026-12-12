@@ -2,13 +2,14 @@
 
 This is a case-study build for Support.Monster's Technical Web Growth Engineer role. It is one landing page, `/whatsapp-business-api/pakistan`, that sells AI customer support to businesses in Pakistan who search for WhatsApp Business API access.
 
+- **Live:** https://supportmonster.vercel.app/whatsapp-business-api/pakistan
 - **Stack:** Next.js 16 (App Router). The page is prerendered as static HTML; the callback form posts to one route handler.
 - **Design:** matches support.monster's light subpage theme. See [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md).
 - **SEO:**
   - title, meta description, self-referencing canonical, Open Graph and Twitter tags
   - JSON-LD graph: Organization, WebPage, Service, BreadcrumbList and FAQPage
   - [`public/robots.txt`](public/robots.txt) and [`public/sitemap.xml`](public/sitemap.xml)
-- **Answer engines:** a definition block, an app vs API vs Support.Monster comparison table, a Pakistan rate table with its source and date, and 10 questions and answers.
+- **Answer engines:** a definition block, an app vs API vs Support.Monster comparison table, a Pakistan rate table (Meta's rate card and the date it was checked are cited in the pricing FAQ answer), and 10 questions and answers.
 - **Tracking:** every CTA pushes to `window.dataLayer` with page path, page category, market, the chosen solution and integration, and first- and last-touch attribution. The code is in [`lib/track.ts`](lib/track.ts) and [`components/Tracking.tsx`](components/Tracking.tsx).
 
 ## Run it
@@ -33,7 +34,7 @@ npm run build && npm start
 
 | Name | Default | What it does |
 |---|---|---|
-| `NEXT_PUBLIC_SITE_URL` | `https://support-monster-growth.vercel.app` | Base for the canonical URL, OG tags and JSON-LD. Also update `public/robots.txt` and `public/sitemap.xml` if this changes. |
+| `NEXT_PUBLIC_SITE_URL` | `https://supportmonster.vercel.app` | Base for the canonical URL, OG tags and JSON-LD. Also update `public/robots.txt` and `public/sitemap.xml` if this changes. |
 | `NEXT_PUBLIC_CALENDLY_URL` | `https://calendly.com/maayr` | Booking link for "Book a 30-minute deployment review" |
 | `NEXT_PUBLIC_GTM_ID` | none | Loads Google Tag Manager after the page has loaded. Without it, events still go to `window.dataLayer`. |
 | `CALLBACK_WEBHOOK_URL` | none | Where callback requests are POSTed as JSON, for example a CRM or Zapier hook. Without it, the form validates the request and tells the visitor it is a demo. |

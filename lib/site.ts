@@ -1,5 +1,5 @@
 // Where this build is served. Canonical, OG, JSON-LD and sitemap all read from here.
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://support-monster-growth.vercel.app").replace(/\/$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://supportmonster.vercel.app").replace(/\/$/, "");
 
 export const PAGE_PATH = "/whatsapp-business-api/pakistan";
 export const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
