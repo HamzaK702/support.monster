@@ -32,8 +32,8 @@ export default function DeploymentPicker() {
             Choose one
           </option>
           {INTEGRATIONS.map((i) => (
-            <option key={i} value={i}>
-              {i}
+            <option key={i.value} value={i.value}>
+              {i.label}
             </option>
           ))}
         </select>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { getSelection, track } from "@/lib/track";
+import { attributionParams, getSelection, track } from "@/lib/track";
 
 type State = "idle" | "sending" | "sent" | "demo" | "error";
 
@@ -23,7 +23,8 @@ export default function CallbackForm() {
     const res = await fetch("/api/callback", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ ...data, ...getSelection(), page: location.pathname }),
+      // Attribution rides with the lead so the CRM knows its source, not only GA4.
+      body: JSON.stringify({ ...data, ...getSelection(), page: location.pathname, attribution: attributionParams() }),
     }).catch(() => null);
     const body = await res?.json().catch(() => null);
     if (!res?.ok) {

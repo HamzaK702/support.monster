@@ -19,6 +19,12 @@ export async function POST(request: Request) {
     solution: clean(body.solution, 60),
     integration: clean(body.integration, 60),
     page: clean(body.page, 200),
+    // First/last touch from lib/track.ts (source, medium, campaign, landing page, term, gclid).
+    attribution: Object.fromEntries(
+      Object.entries(body.attribution && typeof body.attribution === "object" ? body.attribution : {})
+        .slice(0, 12)
+        .map(([k, v]) => [clean(k, 40), clean(v, 200)]),
+    ),
     received_at: new Date().toISOString(),
   };
   if (lead.name.length < 2) return Response.json({ error: "Please enter your name." }, { status: 422 });

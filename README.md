@@ -10,7 +10,8 @@ This is a case-study build for Support.Monster's Technical Web Growth Engineer r
   - JSON-LD graph: Organization, WebPage, Service, BreadcrumbList and FAQPage
   - [`public/robots.txt`](public/robots.txt) and [`public/sitemap.xml`](public/sitemap.xml)
 - **Answer engines:** a definition block, an app vs API vs Support.Monster comparison table, a Pakistan rate table (Meta's rate card and the date it was checked are cited in the pricing FAQ answer), and 10 questions and answers.
-- **Tracking:** every CTA pushes to `window.dataLayer` with page path, page category, market, the chosen solution and integration, and first- and last-touch attribution. The code is in [`lib/track.ts`](lib/track.ts) and [`components/Tracking.tsx`](components/Tracking.tsx).
+- **Tracking:** every CTA pushes to `window.dataLayer` with page path, page category, market, the chosen solution and integration, and first- and last-touch attribution. The code is in [`lib/track.ts`](lib/track.ts) and [`components/Tracking.tsx`](components/Tracking.tsx). Callback leads carry the same attribution to the CRM webhook. Full spec: [TRACKING_SPEC.md](TRACKING_SPEC.md).
+- **Growth plan:** [GROWTH_PLAN.md](GROWTH_PLAN.md), covering the diagnosis, the 90-day page roadmap, the programmatic engine and the answer-engine upgrades.
 
 ## Run it
 

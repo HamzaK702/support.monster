@@ -28,13 +28,13 @@ export const SOLUTIONS = [
 ] as const;
 
 export const INTEGRATIONS = [
-  "Salesforce",
-  "Zendesk",
-  "Zoho",
-  "HubSpot",
-  "Freshdesk",
-  "Genesys",
-  "Microsoft Dynamics 365",
-  "Own database (AWS, BigQuery, SQL)",
-  "Nothing yet",
+  { value: "salesforce", label: "Salesforce" },
+  { value: "zendesk", label: "Zendesk" },
+  { value: "zoho", label: "Zoho" },
+  { value: "hubspot", label: "HubSpot" },
+  { value: "freshdesk", label: "Freshdesk" },
+  { value: "genesys", label: "Genesys" },
+  { value: "dynamics_365", label: "Microsoft Dynamics 365" },
+  { value: "own_database", label: "Own database (AWS, BigQuery, SQL)" },
+  { value: "none_yet", label: "Nothing yet" },
 ] as const;
