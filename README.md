@@ -10,7 +10,7 @@ This is a case-study build for Support.Monster's Technical Web Growth Engineer r
   - JSON-LD graph: Organization, WebPage, Service, BreadcrumbList and FAQPage
   - [`public/robots.txt`](public/robots.txt) and [`public/sitemap.xml`](public/sitemap.xml)
 - **Answer engines:** a definition block, an app vs API vs Support.Monster comparison table, a Pakistan rate table (Meta's rate card and the date it was checked are cited in the pricing FAQ answer), and 10 questions and answers.
-- **Tracking:** every CTA pushes to `window.dataLayer` with page path, page category, market, the chosen solution and integration, and first- and last-touch attribution. The code is in [`lib/track.ts`](lib/track.ts) and [`components/Tracking.tsx`](components/Tracking.tsx). Callback leads carry the same attribution to the CRM webhook. Full spec: [TRACKING_SPEC.md](TRACKING_SPEC.md).
+- **Tracking:** every CTA pushes to `window.dataLayer` with page path, page category, market, the chosen solution and integration, and first- and last-touch attribution. The code is in [`lib/track.ts`](lib/track.ts) and [`components/Tracking.tsx`](components/Tracking.tsx). Callback leads carry the same attribution to the CRM webhook. The live page sends these events to GA4 (`G-VPWL7BCJ6K`) through GTM (`GTM-PH9723DV`). Full spec: [TRACKING_SPEC.md](TRACKING_SPEC.md).
 - **Growth plan:** [GROWTH_PLAN.md](GROWTH_PLAN.md), covering the diagnosis, the 90-day page roadmap, the programmatic engine and the answer-engine upgrades.
 
 ## Run it
@@ -37,7 +37,7 @@ npm run build && npm start
 |---|---|---|
 | `NEXT_PUBLIC_SITE_URL` | `https://supportmonster.vercel.app` | Base for the canonical URL, OG tags and JSON-LD. Also update `public/robots.txt` and `public/sitemap.xml` if this changes. |
 | `NEXT_PUBLIC_CALENDLY_URL` | `https://calendly.com/maayr` | Booking link for "Book a 30-minute deployment review" |
-| `NEXT_PUBLIC_GTM_ID` | none | Loads Google Tag Manager after the page has loaded. Without it, events still go to `window.dataLayer`. |
+| `NEXT_PUBLIC_GTM_ID` | none (`GTM-PH9723DV` on the live deployment) | Loads Google Tag Manager after the page has loaded. Without it, events still go to `window.dataLayer`. It's inlined at build time, so redeploy after changing it. |
 | `CALLBACK_WEBHOOK_URL` | none | Where callback requests are POSTed as JSON, for example a CRM or Zapier hook. Without it, the form validates the request and tells the visitor it is a demo. |
 
 ## Data sources

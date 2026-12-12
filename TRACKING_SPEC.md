@@ -188,6 +188,18 @@ window.dataLayer.push({
 
 ## 3. GTM and GA4 setup
 
+**Live on the prototype (12 December 2026):**
+
+| Item | Value |
+|---|---|
+| GTM container | `GTM-PH9723DV`, version 2 published |
+| GA4 property | `G-VPWL7BCJ6K` (web stream for supportmonster.vercel.app) |
+| Vercel | `NEXT_PUBLIC_GTM_ID=GTM-PH9723DV` for Production and Preview |
+
+Checked on the live page: `gtm.js` loads; `page_view`, `faq_open`, `solution_selected` and `integration_selected` reach GA4 with their parameters and show in Realtime. The lead events (`book_deployment_review`, `request_phone_callback`) weren't fired, because that would book a real call or send a real callback request.
+
+Both accounts are case-study accounts. For production, export the container into Support.Monster's GTM and point the Google tag at their own GA4 property.
+
 **On the site:**
 - Set `NEXT_PUBLIC_GTM_ID` in Vercel. GTM then loads after the page is interactive (`lazyOnload`).
 - Events pushed before GTM arrives wait in `dataLayer` and are processed when it loads.
@@ -200,13 +212,13 @@ window.dataLayer.push({
 | Item | Setting |
 |---|---|
 | Variables | One Data Layer Variable (version 2) per parameter in section 1, plus `value` and `currency` |
-| Trigger: `SM – lead and funnel events` | Custom Event, regex `^(book_deployment_review\|request_phone_callback\|start_live_ai_demo\|whatsapp_or_social_chat_click\|solution_selected\|integration_selected\|cta_click\|booking_widget_open\|booking_time_selected\|callback_form_start\|faq_open)$` |
+| Trigger: `SM - lead and funnel events` | Custom Event, regex `^(book_deployment_review\|request_phone_callback\|start_live_ai_demo\|whatsapp_or_social_chat_click\|solution_selected\|integration_selected\|cta_click\|booking_widget_open\|booking_time_selected\|callback_form_start\|faq_open)$` |
 | Tag: Google tag | GA4 measurement ID, on Initialization – All Pages |
 | Tag: GA4 event | Event name `{{Event}}`, with every parameter from section 1 mapped to its variable. Fires on the trigger above. One tag covers all 11 events. |
 | Optional: Google Ads conversion | `book_deployment_review` and `request_phone_callback` only, with `value` and `currency` |
 
 **In GA4:**
-- **Key events:** `book_deployment_review` and `request_phone_callback` as primary. `start_live_ai_demo` and `whatsapp_or_social_chat_click` as secondary, counted once per session.
+- **Key events:** `book_deployment_review` and `request_phone_callback` as primary. `start_live_ai_demo` and `whatsapp_or_social_chat_click` as secondary, counted once per session. All four are registered by name (Admin → Events → Create event → Create with code), so they count from the first hit.
 - **Custom dimensions:** register 21 event-scoped ones:
   - context: `page_category`, `market`, `selected_solution`, `selected_integration`
   - first touch: `first_source`, `first_medium`, `first_campaign`, `first_landing_page`
@@ -232,7 +244,7 @@ Run these in order. Each check rules out a whole layer before you spend time on 
 Count bookings in **Calendly itself** for the period, grouped by `utm_source`, and compare that with GA4's `book_deployment_review` count.
 
 - **Calendly has bookings but GA4 shows none:** tracking is broken. Book a test review in GTM Preview, and check:
-  - Is `NEXT_PUBLIC_GTM_ID` set in Vercel? It isn't on the prototype today.
+  - Is `NEXT_PUBLIC_GTM_ID` still set in Vercel?
   - Is the container published?
   - Is `book_deployment_review` marked as a key event?
   - Is the postMessage origin still `https://calendly.com`?
@@ -278,7 +290,8 @@ session_start → cta_click (cta_name = book) → booking_widget_open → bookin
 
 ## Not done yet
 
-- **GTM and GA4 aren't connected.** There's no container or measurement ID yet; they need Support.Monster's own GA4 property and GTM account. Until then `NEXT_PUBLIC_GTM_ID` stays unset and pushes stay in `window.dataLayer`.
+- **GA4 links and filters.** Search Console and Google Ads aren't linked, and there's no internal-traffic filter. All three need Support.Monster's own accounts and office IPs. Data retention is set to 14 months.
+- **No consent banner.** UK, EEA and Swiss visitors stay on cookieless pings until one sends `gtag('consent', 'update', …)`.
 - **`book_deployment_review` hasn't been tested end to end.** That needs a test Calendly event type (see section 2).
 - **`value: 1` is a placeholder** for the value of a lead.
 - **The live AI demo isn't attributed past the click.**
