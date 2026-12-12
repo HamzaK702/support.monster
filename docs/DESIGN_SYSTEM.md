@@ -50,22 +50,39 @@ A country landing page is a subpage, so this build uses the **light theme**.
 - **Glass header:** sticky, white at 85% opacity with `backdrop-filter: saturate(1.6) blur(20px)` and a bottom border.
 - **Motion:** 120–240ms with `cubic-bezier(0.2, 0, 0, 1)`. Buttons scale to 1.03 on hover and 0.97 on press. All of this is turned off under `prefers-reduced-motion`.
 
+## Where this build departs from the site
+
+An unslop pass on 12 December 2026 (two runs, using [unslop](https://x.com/heydamir) by Damir Sokolovsky, CC BY 4.0) took out the parts of the site's style that read as AI-generated. The brand colour, typeface, neutrals and page structure are unchanged.
+
+| Site | This build |
+|---|---|
+| Gradient words in the H1 (`.wm-grad`) | Solid `#820076`, as the site's own compare pages do with `.accent-text` |
+| Headings at 800, H3 at 700 | 600 for every heading and button |
+| Eyebrow pill above the H1, uppercase tracked labels above sections and on tags | Removed; tags are sentence case |
+| Gradient primary button with a magenta glow (`--shadow-fab`) and a 1.03 hover scale | Solid `#820076`, darker `#5c0055` on hover, 0.98 press |
+| 4px gradient bar on cards, gradient table header | Hairline borders; plum text with an underline on the Support.Monster column |
+| Radial magenta washes behind the hero, `--grad-splash` closing band | Plain mist background; solid brand ink `#2e0129` band |
+| Teal dots on trust labels, gradient avatar in the chat mock | One grey line of text; a line icon on WhatsApp's own header green |
+| Mixed rate formats ($0.015, $0.0473) | Four decimals everywhere, tabular figures |
+
+Shadows are neutral (`0 1px 2px` and `0 8px 24px` at 5–8% slate) and every transition uses `cubic-bezier(0.22, 1, 0.36, 1)` at 160ms. The WhatsApp thread in the hero is the one place with rich colour.
+
 ## Components
 
 | Component | Site pattern | In this build |
 |---|---|---|
 | Primary button | `.wm-btn-primary` / `.btn-primary`: gradient pill, 17px/700, `--shadow-fab` | `.btn.btn-primary` |
-| Secondary button | White pill with a `--border-strong` outline | `.btn.btn-secondary`, `.btn.btn-wa` |
-| Highlight card | `.cmp-hl`: white, 16px radius, 4px gradient bar on top | `.card` |
-| Comparison table | `.cmp-table`: grey header, Support.Monster column with a gradient header and a soft magenta body | `table` with `.us` cells, inside a scrolling `.table-wrap` |
+| Secondary button | White pill with a `--border-strong` outline | `.btn.btn-secondary` (WhatsApp icon in green for the demo button) |
+| Highlight card | `.cmp-hl`: white, 16px radius, 4px gradient bar on top | `.plan`, `.option`: white, 16px radius, hairline border, no top bar |
+| Comparison table | `.cmp-table`: grey header, Support.Monster column with a gradient header and a soft magenta body | `table` with `.us` cells (plum header text with a 2px underline, 5% plum body tint), inside a scrolling `.table-wrap` |
 | FAQ | `<details>`/`<summary>` with a rotating chevron and a bottom border | Same, with `data-faq` for tracking |
-| Closing band | `.wm-close`: `--grad-splash`, centred white text | `.close` |
-| Footer | Brand column plus four link columns on `--surface-2`, uppercase 11px column titles | Same structure, linking back to support.monster |
-| Trust row | Small grey labels: "Official WhatsApp Business API", "Meta Business Partner" | Meta Business Partner badge plus three labels with teal dots |
+| Closing band | `.wm-close`: `--grad-splash`, centred white text | `.close`: solid brand ink `#2e0129`, centred white text |
+| Footer | Brand column plus four link columns on `--surface-2`, uppercase 11px column titles | Same structure, sentence-case 14px column titles, linking back to support.monster |
+| Trust row | Small grey labels: "Official WhatsApp Business API", "Meta Business Partner" | Meta Business Partner badge plus one line of grey text |
 
 ## Layout
 
-- **Container:** 1240px max width with 24px gutters (20px under 640px). Text-heavy sections use 1100px.
+- **Container:** 1240px max width with 24px gutters (20px under 640px). Every section shares the 1240px left edge; long text blocks cap their own width (steps and FAQ 820px, pricing 960px).
 - **Section rhythm:** 96px vertical padding on desktop and 56px on mobile, alternating mist and white backgrounds.
 - **Breakpoints:** 1100px (navigation switches to the menu button, footer goes to two columns), 900px (grids stack) and 640px (mobile spacing, full-width buttons).
 

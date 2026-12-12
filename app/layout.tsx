@@ -8,7 +8,7 @@ import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600"],
   display: "swap",
   variable: "--font-sans",
 });
@@ -103,7 +103,7 @@ gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_persona
               <details className="nav-mobile">
                 <summary aria-label="Menu">
                   <svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true">
-                    <path d="M0 1h18M0 7h18M0 13h18" stroke="currentColor" strokeWidth="2" />
+                    <path d="M0 1h18M0 7h18M0 13h18" stroke="currentColor" strokeWidth="1.5" />
                   </svg>
                 </summary>
                 <ul>
@@ -126,11 +126,11 @@ gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_persona
         {children}
 
         <footer className="site-footer">
-          <div className="wrap narrow">
+          <div className="wrap">
             <div className="footer-grid">
               <div className="footer-brand">
                 <Image src="/brand/logo-horizontal.png" alt="Support.Monster by Bykea" width={263} height={34} />
-                <p>Engineers who run your customer support on AI, across every channel your customers use.</p>
+                <p>Engineers who run your customer support on AI, across every channel your customers use</p>
               </div>
               {FOOTER.map((col) => (
                 <nav className="footer-col" key={col.title} aria-label={col.title}>
