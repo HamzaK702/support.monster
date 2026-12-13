@@ -7,6 +7,8 @@
 - A crawl of all 18 URLs in `support.monster/sitemap.xml` on 12 Dec 2026.
 - Google Keyword Planner: Dec 2025 – Nov 2026, in Pakistan, UAE, Saudi Arabia, UK and US.
 - Google results pages for each market.
+- The live site's HTML and response headers, checked on 14 Dec 2026.
+- A Reddit search of WhatsApp API communities on 14 Dec 2026.
 
 Full keyword tables are kept outside this repo; the numbers used here are quoted inline.
 
@@ -42,6 +44,10 @@ Full keyword tables are kept outside this repo; the numbers used here are quoted
    - `/plans` (about 340 words) overlaps `/pricing`.
 5. **The compare pages are the best built.** Each has about 1,850 words, a canonical, and BreadcrumbList and FAQPage schema, and they already get non-brand impressions. They need upgrading, not rebuilding. In the same Lighthouse setup, `/vs-wati` scored 88 for mobile performance.
 6. **Industry pages have H1s that don't match any search.** Examples: "Grow your customer base in every conversation" and "Grow retail sales in every conversation". They show up at around positions 5–7, mostly as brand sitelinks.
+7. **The site is static HTML with no framework or CMS.**
+   - Pages are plain HTML, CSS and JS files served by nginx, with asset versions in query strings (`home.css?v=30`, `home.js?v=17`).
+   - Fonts load from a render-blocking Google Fonts stylesheet: Plus Jakarta Sans in 5 weights and Roboto Mono in 3.
+   - The gaps in findings 2 and 3 (schema on one page, canonicals on 7 of 15) fit pages that are maintained one at a time, without a shared layout.
 
 ### Why I built `/whatsapp-business-api/pakistan`
 
@@ -75,13 +81,49 @@ Full keyword tables are kept outside this repo; the numbers used here are quoted
 
 ## 2. Prioritised 90-day page roadmap
 
+### First: move support.monster to Next.js (weeks 1–2)
+
+Before building any new page, rebuild the 18 existing URLs in Next.js, the stack this prototype already uses. URLs, design, copy and the chat and voice widgets all stay the same, so nothing needs a redirect.
+
+**Why this comes first**
+- **Technical SEO becomes the default.**
+  - One shared layout gives every page a canonical, Organization schema, Open Graph tags and breadcrumbs.
+  - The sitemap is generated from the routes, and trailing-slash and uppercase URLs 301 from one config rule.
+  - Crawl findings 2 and 3 are fixed on every page at once, and no new page can ship without them.
+- **Faster pages.**
+  - Pages are pre-rendered to static HTML.
+  - Fonts are self-hosted with `next/font` instead of the render-blocking Google Fonts stylesheet.
+  - The chat widget and other scripts load after the page is usable, and images are resized for each screen.
+  - The Pakistan page built this way scores 100 in all four mobile Lighthouse categories. `/vs-wati` scores 88 for performance today, and 55% of impressions are on mobile.
+- **The programmatic engine needs a build step.** Section 3 generates pages from typed records and fails the build when a field is missing. Static HTML files can't do that.
+- **Faster iteration with agentic coding.**
+  - In a typed codebase with shared components, a coding agent such as Claude Code can draft a country page, a `/vs-` rewrite or a schema fix in hours. This repo was built that way: the page, its schema, the tracking and the tests.
+  - Automated checks catch the agent's mistakes before anything goes live. Every pull request runs TypeScript, lint, tests, a mobile Lighthouse budget of 90 and the duplicate-text check from section 3, and gets a preview URL that a person reviews before merging.
+  - That pace is what lets the roadmap below ship roughly one page a week.
+
+**How to move without losing rankings**
+1. Crawl the live site with Screaming Frog or the Ahrefs or Semrush site audit. Save every URL's status code, title, meta description, canonical, H1 and schema.
+2. Rebuild page by page, keeping URLs and copy. The only intended changes are the fixes above.
+3. Crawl the staging build and compare it with the saved crawl before switching DNS.
+4. Hosting can stay on the current nginx server, with Next.js running behind it, or move to Vercel.
+5. After launch, resubmit the sitemap to GSC and Bing, and check Page indexing and 404s daily for two weeks.
+
+**Also in weeks 1–2**
+- Put "WhatsApp" in the homepage title.
+- Canonical `/plans` to `/pricing`.
+- Verify Bing Webmaster Tools.
+- Ship the GA4 tracking described in `TRACKING_SPEC.md`.
+- Pull the Ahrefs or Semrush baseline (section 5).
+
+### The 10 pages
+
 **How the ranking works:** expected leads = searches in markets Support.Monster serves × chance of reaching the top 5 within 90 days × buyer fit (a support or ops decision-maker, not a developer or consumer).
 
 All URLs sit under `https://support.monster`, without trailing slashes, to match the existing site.
 
 | # | Query (plus close variants) | Searches/month | Who ranks now | URL and action | Ship |
 |---|---|---|---|---|---|
-| 1 | whatsapp business api pakistan (whatsapp api pakistan, whatsapp business api provider, whatsapp api pricing pakistan) | ~400 vendor + ~1,600 cost (PK) | Meta's rate card, small local agencies | `/whatsapp-business-api/pakistan`: **built (Deliverable 1)**. Move it onto support.monster, link it from the homepage, request indexing. | Week 1 |
+| 1 | whatsapp business api pakistan (whatsapp api pakistan, whatsapp business api provider, whatsapp api pricing pakistan) | ~400 vendor + ~1,600 cost (PK) | Meta's rate card, small local agencies | `/whatsapp-business-api/pakistan`: **built (Deliverable 1)**. It moves over with the rest of the site in the Next.js rebuild. Then link it from the homepage and request indexing. | Week 2 |
 | 2 | whatsapp business api uae (…dubai) | ~100 named; "whatsapp business api" gets 720 in AE and is localised | Small local agencies (doodletech, greenadsglobal, wabamanager) | `/whatsapp-business-api/uae`: new page from the template, with English and Arabic voice notes and AED costs. Bids are 1,329–2,824 PKR vs 37–237 PKR in Pakistan. | Week 4 |
 | 3 | wati alternative (wati pricing) | 240 (US 170, +600% YoY) + 270 | Reddit and other vendors' alternative pages; `/vs-wati` at 31.4 | `/vs-wati`: upgrade. Add "alternative" to the title, a dated WATI pricing breakdown, a "when WATI is the better fit" section, an answer-first intro and a switching-cost table. | Week 3 |
 | 4 | whatsapp business api saudi arabia | ~50 named; head term 590 in SA | Regional players (taqnyat, agent.sa, deewan) and Meta's pricing page | `/whatsapp-business-api/saudi-arabia`: new page from the template, with Arabic content and SAR costs. | Week 6 |
@@ -91,15 +133,6 @@ All URLs sit under `https://support.monster`, without trailing slashes, to match
 | 8 | salesforce whatsapp integration | 190 (US 110, GB 50) | Not checked yet | `/integrations/salesforce`: new page. Covers objects read and written, the handoff into Service Cloud, setup steps and limits. US bids are 2,490–8,642 PKR. | Week 9 |
 | 9 | respond io alternative (respond io pricing) | 50 + GSC impressions at 82 | Not checked yet | `/vs-respond-io`: upgrade, same pattern as `/vs-wati`. It already ranks at 17 on average. | Week 10 |
 | 10 | zendesk whatsapp integration | 90 | Not checked yet | `/integrations/zendesk`: new page, linked both ways with `/vs-zendesk`. Bids go up to 38,418 PKR in the US. | Week 12 |
-
-**Weeks 1–2, before any new page:**
-- Add Organization schema sitewide.
-- Add canonicals to the 8 pages missing them.
-- 301 trailing-slash URLs.
-- Canonical `/plans` to `/pricing`.
-- Put "WhatsApp" in the homepage title.
-- Verify Bing Webmaster Tools.
-- Ship the GA4 tracking described in `TRACKING_SPEC.md`.
 
 ---
 
@@ -223,11 +256,87 @@ Each country is one typed record in the repo, like `META_RATES_PK` in `lib/site.
   - Get a listing in Meta's partner directory.
   - Engineers publish posts under their own names.
 
-  Answer engines check claims against mentions on other sites.
+  Answer engines check claims against mentions on other sites. Section 5 covers links and content on other platforms in full.
 - **Measure it.**
   - Run a fixed set of about 30 buyer prompts every week in ChatGPT, Perplexity, Gemini and Google AI Overviews. Examples: "best WhatsApp Business API provider in Pakistan", "WATI alternative with an AI agent", "WhatsApp AI agent that works with Salesforce".
   - Log whether Support.Monster is cited, and which URL.
   - Compare against the `ai_referral` traffic source in GA4. The tracking code already tags ChatGPT, Perplexity, Gemini, Copilot and Claude referrals (`lib/track.ts`).
+
+---
+
+## 5. Off-page SEO and content on other platforms
+
+The pages in section 2 only rank if other sites vouch for them. Answer engines also quote forums, videos and posts, not just company sites. This section runs alongside the roadmap from week 1.
+
+### Tools: Ahrefs or Semrush
+
+One of the two is enough. Pick on price and which one the team already knows; both cover everything below. Google Search Console, Bing Webmaster Tools, Keyword Planner and the free version of Screaming Frog cover the rest.
+
+| Job | What it gives us | When |
+|---|---|---|
+| Baseline | Referring domains and authority score for support.monster, and for the sites ranking on the roadmap queries (intellicon, wetarseel, WATI, AiSensy) | Week 1 |
+| Rank tracking | Daily positions for the 10 roadmap queries in Pakistan, the UAE, Saudi Arabia, the UK and the US. GSC hides 76% of queries and reports with a delay. | From week 1 |
+| Keyword gap | Queries competitors rank for and support.monster doesn't, with keyword difficulty. It checks the Keyword Planner volumes before each page is built. | Before each new page |
+| Link gap | Sites that link to two or more competitors but not to support.monster. This becomes the outreach list. | Monthly |
+| Site audit | A weekly crawl that catches missing canonicals, broken links and 404s, especially after the Next.js move | Weekly |
+| Mentions | Alerts when the brand is mentioned. Unlinked mentions get a polite request for a link. Both tools now also track brand mentions in AI answers, next to the manual prompt log in section 4. | Ongoing |
+
+### Backlinks
+
+**Rules.**
+- Earned and editorial links only.
+- No paid links, link networks or link swaps. They break Google's spam policies, and one manual action would undo the whole plan.
+- Anchor text is mostly the brand name or the URL.
+
+**Where links come from, easiest first:**
+1. **Links the company controls.**
+   - Bykea's website, careers and engineering pages linking to support.monster as a Bykea company, if they don't already.
+   - Founders' and engineers' LinkedIn profiles.
+   - The Instagram and Facebook profiles.
+2. **Directories and partner listings.**
+   - Meta's Business Partner directory, G2, Capterra and GetApp, Product Hunt, Crunchbase and SaaSworthy.
+   - The Zendesk, HubSpot and Salesforce AppExchange marketplaces, once an integration is packaged as a listed app.
+3. **Data people want to cite.**
+   - The pricing page and its CSV (section 4), pitched to writers who cover WhatsApp API costs. Monthly updates keep the links deserved.
+   - The Bykea case study, pitched to Pakistan tech press such as TechJuice and ProPakistani.
+4. **Engineers' bylines.** Guest posts and podcast appearances on customer support, CX and WhatsApp topics, under their own names.
+5. **Competitor gaps.**
+   - Sites from the link gap report.
+   - Pages that link to dead or outdated rate pages. Offer the dated rate table as the replacement.
+
+**Target for day 90:** 25 new referring domains from relevant sites, measured against the week-1 baseline.
+
+### Content on Reddit, YouTube, Facebook and other platforms
+
+**Why.**
+- Google already shows Reddit threads for "wati alternative" alongside vendor pages (section 2, row 3).
+- r/WhatsappBusinessAPI (about 10,600 members) has buyers asking for what Support.Monster sells. One example from October 2026: a team with 6 people answering chats asked for a Twilio alternative they wouldn't have to build themselves, and got 22 replies.
+- Threads and videos that rank in Google get quoted in AI Overviews and other answer engines.
+- These platforms also send traffic of their own, which doesn't depend on Google rankings.
+
+**One source, many formats.** Every new page or dataset gets cut into a video, a Reddit or Quora answer, a LinkedIn post and a Facebook post in Urdu or English.
+
+| Platform | What to publish | Who posts | How it helps search and AI answers |
+|---|---|---|---|
+| Reddit | Answers in r/WhatsappBusinessAPI and in Pakistani business and startup communities: pricing math, setup problems, when a managed provider is and isn't worth it. Link only when the page is the best answer, and follow each subreddit's rules. r/WhatsappBusinessAPI has a "Services Welcome" flair for vendor posts. | Engineers, from their own accounts, saying they work at Support.Monster | Threads rank in Google for comparison queries, and AI answers quote them |
+| YouTube | 3–6 minute videos named after roadmap queries: "WhatsApp Business API cost in Pakistan", "WATI vs a managed AI agent", "WhatsApp AI agent with Salesforce", and a demo of the agent handling an Urdu voice note. Each has chapters, captions and a link to its page. | A named engineer on screen | Videos appear in Google results and AI Overviews. Embed each one on its page with VideoObject schema. |
+| LinkedIn | A company page (the site links to none today), plus engineers' posts and articles: deployment lessons, Meta rate changes, case study numbers | Engineers and founders | Reaches support and ops leaders directly. Public posts are indexed, and the profiles become `sameAs` links for the Organization entity. |
+| Facebook and Instagram | Short Urdu and English videos on the existing pages, and answers in Pakistani SME, e-commerce and D2C groups that allow it | Marketing | Mostly direct leads and brand searches. Group posts sit behind a login, so search engines and AI rarely see them. |
+| Quora | Answers to questions like "best WhatsApp API provider in Pakistan", using the pricing table | Engineers | Answers rank in Google and get quoted in AI answers |
+
+**Rules.**
+- Real people with real accounts, who say who they work for.
+- No fake reviews, sock-puppet accounts or bought upvotes. Reddit bans them, and being caught would cost more than the traffic is worth.
+
+**Weekly cadence:**
+- 1 YouTube video
+- 3–5 Reddit or Quora answers
+- 2 LinkedIn posts
+- 2 Facebook or Instagram posts
+
+**Measuring it.**
+- Every link carries UTM tags: `utm_source` set to reddit, youtube, linkedin, facebook or quora, `utm_medium=social`, and `utm_campaign` set to the page slug. `lib/track.ts` already stores first-touch and last-touch source, medium and campaign, and attaches them to every event, so a booked review can be traced back to the thread or video it started from.
+- The weekly prompt log in section 4 also records when an AI answer cites one of our threads or videos, not just one of our pages.
 
 ---
 
@@ -239,5 +348,8 @@ Each country is one typed record in the repo, like `META_RATES_PK` in `lib/site.
 | Non-brand impressions and clicks | At most 4 clicks went to pages other than the homepage | GSC, with brand terms filtered out |
 | Average position for the 10 roadmap queries | Not ranking, except `/vs-` at 17–31 | GSC |
 | Answer-engine citations across the 30 prompts | Not measured yet | The weekly prompt log |
+| Mobile Lighthouse performance on migrated pages | `/vs-wati` at 88 | Lighthouse on every pull request |
+| Referring domains from relevant sites | Pulled in week 1 | Ahrefs or Semrush |
+| Visits and leads from Reddit, YouTube, LinkedIn, Facebook and Quora | Not measured yet | GA4, by UTM source |
 
 **North Star (weekly):** booked deployment reviews, callbacks and live demo starts where first touch is organic or AI referral. These are tracked as described in `TRACKING_SPEC.md`.
