@@ -12,6 +12,7 @@ This is a case-study build for Support.Monster's Technical Web Growth Engineer r
 - **Answer engines:** a definition block, an app vs API vs Support.Monster comparison table, a Pakistan rate table (Meta's rate card and the date it was checked are cited in the pricing FAQ answer), and 10 questions and answers.
 - **Tracking:** every CTA pushes to `window.dataLayer` with page path, page category, market, the chosen solution and integration, and first- and last-touch attribution. The code is in [`lib/track.ts`](lib/track.ts) and [`components/Tracking.tsx`](components/Tracking.tsx). Callback leads carry the same attribution to the CRM webhook. The live page sends these events to GA4 (`G-VPWL7BCJ6K`) through GTM (`GTM-PH9723DV`). Full spec: [TRACKING_SPEC.md](TRACKING_SPEC.md).
 - **Growth plan:** [GROWTH_PLAN.md](GROWTH_PLAN.md), covering the diagnosis, the move to Next.js, the 90-day page roadmap, the programmatic engine, the answer-engine upgrades, and off-page SEO and content on other platforms.
+- **AI workflow:** [AI_WORKFLOW.md](AI_WORKFLOW.md), covering how the work was done with Claude Code, from the data to the live page.
 
 ## Run it
 
