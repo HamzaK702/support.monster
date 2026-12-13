@@ -445,7 +445,8 @@ export default function Page() {
                         <li>WhatsApp number setup included in onboarding</li>
                       </ul>
                     </div>
-                    <div className="plan">
+                    <div className="plan plan-featured">
+                      <span className="badge">Recommended</span>
                       <span className="tag">Managed service</span>
                       <h3>Let our team run it for you</h3>
                       <p className="price">

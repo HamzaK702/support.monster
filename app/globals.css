@@ -692,6 +692,7 @@ td.us {
 /* ---------- pricing ---------- */
 .pricing-grid {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* keeps the rates table from widening the plan cards on phones */
   gap: 48px;
   max-width: 960px;
 }
@@ -701,11 +702,36 @@ td.us {
   gap: 16px;
 }
 .plan {
+  position: relative;
   padding: 24px;
   border: 1px solid var(--line);
   border-radius: var(--r-card);
   background: var(--surface);
   box-shadow: var(--shadow-sm);
+}
+/* The managed plan is the one we steer buyers to: plum ring, faint plum fill, badge on the edge. */
+.plan-featured {
+  border-color: var(--plum);
+  background: linear-gradient(var(--plum-tint), var(--plum-tint)) var(--surface);
+  box-shadow: 0 0 0 1px var(--plum), var(--shadow-float);
+}
+.plan-featured .ticks {
+  border-top-color: rgba(130, 0, 118, 0.16);
+}
+.plan-featured .ticks li::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23820076' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+}
+.badge {
+  position: absolute;
+  top: -12px;
+  right: 24px;
+  padding: 2px 10px;
+  border-radius: var(--r-pill);
+  background: var(--plum);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 20px;
 }
 .tag {
   display: block;
