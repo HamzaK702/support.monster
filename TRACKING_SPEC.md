@@ -63,7 +63,7 @@ No personal data goes into the dataLayer. Name, phone and company are only sent 
 | `page_category` | `whatsapp_api_country` | `data-page-category` on `<main>`. Planned: `whatsapp_api_hub`, `whatsapp_api_pricing`, `compare`, `industry`, `integration` |
 | `market` | `PK` | `data-market` on `<main>`, ISO country code |
 | `selected_solution` | `whatsapp_ai_support` | `whatsapp_ai_support`, `whatsapp_calling_voice`, `order_and_status_updates`, `migrate_existing_number`, `not_selected` |
-| `selected_integration` | `zendesk` | `salesforce`, `zendesk`, `zoho`, `hubspot`, `freshdesk`, `genesys`, `dynamics_365`, `own_database`, `none_yet`, `not_selected` |
+| `selected_integration` | `zendesk` | `salesforce`, `zendesk`, `zoho`, `hubspot`, `freshdesk`, `genesys`, `dynamics_365`, `shopify`, `own_database`, `none_yet`, `not_selected` |
 | `first_source` / `first_medium` / `first_campaign` | `google` / `organic` / `(organic)` | First touch, kept 90 days (see the rules below) |
 | `first_landing_page` | `/whatsapp-business-api/pakistan` | Path of the first page of the first visit |
 | `last_source` / `last_medium` / `last_campaign` | `linkedin` / `social` / `pk_whatsapp_api` | Last non-direct touch in this session |
